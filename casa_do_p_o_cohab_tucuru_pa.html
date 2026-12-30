@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa do Pão | Cohab — Tucuruí - PA</title>
+  <meta name="description" content="Casa do Pão — Pães quentinhos e sabor de casa todos os dias em Cohab, Tucuruí - PA. Fornada fresquinha, bolos, salgados e cafés especiais." />
+
+  <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wheatBg: {
+              DEFAULT: '#FAF6F0',
+              card: '#FFFFFF',
+              border: '#EAE0D5',
+              soft: '#F3ECE2',
+            },
+            cocoa: {
+              DEFAULT: '#3E2723',
+              dark: '#2A1916',
+              muted: '#6D544C',
+            },
+            amberCrust: {
+              DEFAULT: '#C87D32',
+              dark: '#AD6824',
+              soft: 'rgba(200, 125, 50, 0.12)',
+            },
+            ovenTerracotta: {
+              DEFAULT: '#A0522D',
+              dark: '#854223',
+              soft: 'rgba(160, 82, 45, 0.11)',
+            }
+          },
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            bakery: '0 22px 48px -22px rgba(62, 39, 35, 0.14)',
+            cocoaGlow: '0 28px 60px -18px rgba(42, 25, 22, 0.34)',
+            amberGlow: '0 14px 28px -10px rgba(200, 125, 50, 0.42)',
+            ovenGlow: '0 14px 28px -10px rgba(160, 82, 45, 0.38)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #3E2723;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .hero-bg {
+      background-color: #FAF6F0;
+      background-image:
+        radial-gradient(circle at 86% 18%, rgba(200, 125, 50, 0.13) 0%, transparent 42%),
+        radial-gradient(circle at 12% 84%, rgba(160, 82, 45, 0.10) 0%, transparent 44%),
+        radial-gradient(circle at 50% 0%, rgba(200, 125, 50, 0.07) 0%, transparent 36%);
+    }
+
+    .card-hover {
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(200, 125, 50, 0.55);
+      box-shadow: 0 24px 44px -20px rgba(62, 39, 35, 0.16);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amberCrust selection:text-white">
+
+  <!-- ==================== 1. HEADER FIXO COM GLASSMORPHISM ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-wheatBg/85 backdrop-blur-md border-b border-wheatBg-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <!-- Emblema Exclusivo CP Circular com Ramo de Trigo em SVG -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-full bg-cocoa flex items-center justify-center border border-amberCrust/50 shadow-sm group-hover:scale-105 transition-transform duration-300">
+          <svg class="w-9 h-9" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="18.5" stroke="#C87D32" stroke-width="1.2" stroke-opacity="0.75" />
+            <!-- Espiga minimalista de trigo no topo -->
+            <path d="M22 6.5V12.5M22 8.5L19.5 7M22 8.5L24.5 7M22 11L19.2 9.5M22 11L24.8 9.5" stroke="#C87D32" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Monograma CP -->
+            <text x="22" y="29" text-anchor="middle" fill="#FAF6F0" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="14" letter-spacing="0.8">CP</text>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-display text-xl sm:text-2xl font-bold tracking-tight text-cocoa leading-none">
+            Casa do Pão
+          </span>
+          <span class="block text-[10px] tracking-[0.18em] text-cocoa-muted uppercase mt-1 font-semibold">
+            Cohab • Tucuruí - PA
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-cocoa-muted">
+        <a href="#cardapio" class="hover:text-amberCrust transition-colors">Cardápio</a>
+        <a href="#sobre" class="hover:text-amberCrust transition-colors">Sobre</a>
+        <a href="#localizacao" class="hover:text-amberCrust transition-colors">Localização</a>
+      </nav>
+
+      <!-- CTA + Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <button onclick="openOrderModal('Pão Francês Quentinho')" class="hidden sm:inline-flex items-center gap-2 bg-amberCrust hover:bg-amberCrust-dark text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition shadow-amberGlow cursor-pointer">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-100"></span>
+          Fazer Pedido
+        </button>
+        <button id="mobileMenuBtn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl border border-wheatBg-border bg-white text-cocoa hover:border-amberCrust transition cursor-pointer">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-wheatBg-border px-6 py-5 space-y-2 text-sm shadow-bakery">
+      <a href="#cardapio" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-cocoa hover:bg-amberCrust-soft hover:text-amberCrust transition">Cardápio</a>
+      <a href="#sobre" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-cocoa hover:bg-amberCrust-soft hover:text-amberCrust transition">Sobre</a>
+      <a href="#localizacao" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-cocoa hover:bg-amberCrust-soft hover:text-amberCrust transition">Localização</a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="js-wa-direct mt-2 block text-center py-3 px-4 rounded-full bg-amberCrust text-white font-semibold">
+        WhatsApp (94) 99123-4567
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="inicio" class="hero-bg pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-wheatBg-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Coluna Principal -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-wheatBg-border text-ovenTerracotta text-xs font-bold tracking-[0.12em] uppercase shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-amberCrust"></span>
+            Padaria Artesanal • Tucuruí - PA
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.85rem] font-bold leading-[1.08] tracking-tight text-cocoa">
+            Pães quentinhos e <span class="text-amberCrust">sabor de casa</span> todos os dias.
+          </h1>
+
+          <p class="text-cocoa-muted text-base sm:text-lg max-w-xl leading-relaxed">
+            Fornadas fresquinhas, bolos fofinhos, salgados dourados e aquele café especial feitos com carinho na <strong class="text-cocoa font-semibold">Casa do Pão</strong>.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#cardapio" class="bg-cocoa hover:bg-cocoa-dark text-wheatBg font-semibold px-7 py-4 rounded-full transition shadow-bakery">
+              Ver Cardápio
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="js-wa-direct px-7 py-4 rounded-full border border-amberCrust/50 bg-white hover:border-amberCrust text-cocoa font-semibold transition flex items-center gap-2.5 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-amberCrust"></span>
+              Pedir no WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card Institucional Limpo (Apenas Endereço Completo, CNPJ e WhatsApp) -->
+        <div class="lg:col-span-5">
+          <div class="bg-cocoa text-wheatBg rounded-[2rem] p-7 sm:p-9 shadow-cocoaGlow relative overflow-hidden">
+            <div class="absolute -top-20 -right-16 w-52 h-52 bg-amberCrust/25 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-44 h-44 bg-ovenTerracotta/25 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col items-center text-center border border-white/15 rounded-2xl p-6 sm:p-7 bg-white/5">
+              <div class="w-16 h-16 rounded-full bg-cocoa-dark border border-amberCrust/50 flex items-center justify-center mb-4">
+                <svg class="w-12 h-12" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                  <circle cx="22" cy="22" r="18.5" stroke="#C87D32" stroke-width="1.2" stroke-opacity="0.8" />
+                  <path d="M22 6.5V12.5M22 8.5L19.5 7M22 8.5L24.5 7M22 11L19.2 9.5M22 11L24.8 9.5" stroke="#C87D32" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="22" y="29" text-anchor="middle" fill="#FAF6F0" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="14" letter-spacing="0.8">CP</text>
+                </svg>
+              </div>
+
+              <h2 class="font-display text-3xl font-bold text-white tracking-tight">Casa do Pão</h2>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-amberCrust mt-1 font-semibold">Padaria &amp; Confeitaria</p>
+
+              <div class="w-full h-px bg-white/15 my-5"></div>
+
+              <div class="w-full space-y-3 text-left text-sm">
+                <div class="flex justify-between gap-3">
+                  <span class="text-wheatBg/70 shrink-0">Endereço</span>
+                  <span class="text-white font-semibold text-right text-xs leading-snug">Rua Sete de Setembro, 14 — Cohab, Tucuruí - PA, CEP 68459-591</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-wheatBg/70">WhatsApp</span>
+                  <span class="text-amberCrust font-bold">(94) 99123-4567</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-wheatBg/70">CNPJ</span>
+                  <span class="text-white font-mono text-xs sm:text-sm font-semibold">36.236.259/0001-83</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-4 flex items-center justify-end px-1">
+              <button onclick="openOrderModal('Pão Francês Quentinho')" class="text-xs text-amberCrust hover:text-white font-semibold transition cursor-pointer">
+                Fazer pedido agora &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. POR QUE ESCOLHER A CASA DO PÃO? (4 PILARES) ==================== -->
+  <section id="sobre" class="py-20 lg:py-24 bg-white border-b border-wheatBg-border scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-ovenTerracotta">Nossos Pilares</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-cocoa mt-2">
+          Por que escolher a Casa do Pão?
+        </h2>
+        <p class="text-cocoa-muted text-sm sm:text-base mt-3 leading-relaxed">
+          Tradição de padaria de bairro com cuidado em cada fornada para deixar o seu dia mais gostoso.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal p-6 rounded-2xl bg-wheatBg border border-wheatBg-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-amberCrust-soft text-amberCrust flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-cocoa">Fornada Fresquinha</h3>
+          <p class="text-sm text-cocoa-muted mt-2 leading-relaxed">
+            Pães crocantes por fora e macios por dentro, saindo do forno várias vezes ao dia.
+          </p>
+        </div>
+
+        <div class="reveal p-6 rounded-2xl bg-wheatBg border border-wheatBg-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-ovenTerracotta-soft text-ovenTerracotta flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-cocoa">Ingredientes Selecionados</h3>
+          <p class="text-sm text-cocoa-muted mt-2 leading-relaxed">
+            Receitas preparadas com farinha de qualidade, manteiga, queijos e recheios fresquinhos.
+          </p>
+        </div>
+
+        <div class="reveal p-6 rounded-2xl bg-wheatBg border border-wheatBg-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-amberCrust-soft text-amberCrust flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-cocoa">Atendimento Acolhedor</h3>
+          <p class="text-sm text-cocoa-muted mt-2 leading-relaxed">
+            Aquele cuidado de casa em cada conversa, tanto no balcão quanto no WhatsApp.
+          </p>
+        </div>
+
+        <div class="reveal p-6 rounded-2xl bg-wheatBg border border-wheatBg-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-ovenTerracotta-soft text-ovenTerracotta flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-cocoa">Encomendas Sob Medida</h3>
+          <p class="text-sm text-cocoa-muted mt-2 leading-relaxed">
+            Monte bandejas de salgados, bolos inteiros e combos de café para sua família ou evento.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CARDÁPIO FILTRÁVEL EM TEMPO REAL ==================== -->
+  <section id="cardapio" class="py-20 lg:py-24 border-b border-wheatBg-border bg-wheatBg-soft/60 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-amberCrust">Direto do Forno</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-cocoa mt-2">
+          Nosso Cardápio
+        </h2>
+        <p class="text-cocoa-muted text-sm sm:text-base mt-3">
+          Filtre por categoria e clique em qualquer item para gerar seu protocolo <span class="font-mono font-semibold text-cocoa">CP-XXXX</span> e pedir pelo WhatsApp.
+        </p>
+
+        <!-- Abas de Filtro -->
+        <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-white border border-wheatBg-border shadow-sm">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cocoa text-white transition cursor-pointer">
+            Todos
+          </button>
+          <button data-filter="paes" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-cocoa-muted hover:text-amberCrust transition cursor-pointer">
+            Pães &amp; Fornadas
+          </button>
+          <button data-filter="bolos" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-cocoa-muted hover:text-amberCrust transition cursor-pointer">
+            Bolos &amp; Confeitaria
+          </button>
+          <button data-filter="salgados" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-cocoa-muted hover:text-amberCrust transition cursor-pointer">
+            Salgados
+          </button>
+          <button data-filter="cafes" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-cocoa-muted hover:text-amberCrust transition cursor-pointer">
+            Cafés &amp; Bebidas
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de 8 Produtos -->
+      <div id="catalogGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Card 1 -->
+        <article data-category="paes" onclick="openOrderModal('Pão Francês Quentinho')" class="catalog-card reveal bg-white border border-amberCrust/45 rounded-2xl p-6 flex flex-col justify-between card-hover relative shadow-sm cursor-pointer">
+          <span class="absolute -top-3 right-4 bg-amberCrust text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Mais Pedido
+          </span>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amberCrust font-bold">Pães &amp; Fornadas</span>
+            <h3 class="font-display text-xl font-bold text-cocoa mt-2">Pão Francês Quentinho</h3>
+            <p class="text-sm text-cocoa-muted mt-2 leading-relaxed">
+              Casquinha dourada e crocante com miolo leve e fofinho, saindo sempre quente do forno.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-wheatBg-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-amberCrust-soft text-amberCrust-dark font-bold text-xs">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-category="paes" onclick="openOrderModal('Pão de Queijo Artesanal')" class="catalog-card reveal bg-white border border-ovenTerracotta/40 rounded-2xl p-6 flex flex-col justify-between card-hover relative shadow-sm cursor-pointer">
+          <span class="absolute -top-3 right-4 bg-ovenTerracotta text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Destaque
+          </span>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-ovenTerracotta font-bold">Pães &amp; Fornadas</span>
+            <h3 class="font-display text-xl font-bold text-cocoa mt-2">Pão de Queijo Artesanal</h3>
+            <p class="text-sm text-cocoa-muted mt-2 leading-relaxed">
+              Receita tradicional bem recheada com queijo, perfeitamente dourada e macia por dentro.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-wheatBg-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-wheatBg hover:bg-amberCrust-soft text-cocoa font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-category="bolos" onclick="openOrderModal('Bolo de Cenoura com Calda')" class="catalog-card reveal bg-white border border-wheatBg-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amberCrust font-bold">Bolos &amp; Confeitaria</span>
+            <h3 class="font-display text-xl font-bold text-cocoa mt-2">Bolo de Cenoura com Calda</h3>
+            <p class="text-sm text-cocoa-muted mt-2 leading-relaxed">
+              Massa fofinha e úmida coberta com uma generosa camada de calda cremosa de chocolate.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-wheatBg-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-wheatBg hover:bg-amberCrust-soft text-cocoa font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-category="salgados" onclick="openOrderModal('Torta Salgada de Frango')" class="catalog-card reveal bg-white border border-wheatBg-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-ovenTerracotta font-bold">Salgados</span>
+            <h3 class="font-display text-xl font-bold text-cocoa mt-2">Torta Salgada de Frango</h3>
+            <p class="text-sm text-cocoa-muted mt-2 leading-relaxed">
+              Massa leve que derrete na boca com recheio cremoso de frango desfiado e tempero caseiro.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-wheatBg-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-wheatBg hover:bg-amberCrust-soft text-cocoa font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-category="paes" onclick="openOrderModal('Pão Caseiro de Manteiga')" class="catalog-card reveal bg-white border border-wheatBg-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amberCrust font-bold">Pães &amp; Fornadas</span>
+            <h3 class="font-display text-xl font-bold text-cocoa mt-2">Pão Caseiro de Manteiga</h3>
+            <p class="text-sm text-cocoa-muted mt-2 leading-relaxed">
+              Aroma inconfundível de padaria, textura super fofinha e perfeito para o café da tarde.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-wheatBg-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-wheatBg hover:bg-amberCrust-soft text-cocoa font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-category="salgados" onclick="openOrderModal('Coxinha Dourada Especial')" class="catalog-card reveal bg-white border border-wheatBg-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-ovenTerracotta font-bold">Salgados</span>
+            <h3 class="font-display text-xl font-bold text-cocoa mt-2">Coxinha Dourada Especial</h3>
+            <p class="text-sm text-cocoa-muted mt-2 leading-relaxed">
+              Empanado sequinho e crocante com recheio bem temperado de frango suculento.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-wheatBg-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-wheatBg hover:bg-amberCrust-soft text-cocoa font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article data-category="cafes" onclick="openOrderModal('Café Coado da Casa')" class="catalog-card reveal bg-white border border-wheatBg-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-cocoa font-bold">Cafés &amp; Bebidas</span>
+            <h3 class="font-display text-xl font-bold text-cocoa mt-2">Café Coado da Casa</h3>
+            <p class="text-sm text-cocoa-muted mt-2 leading-relaxed">
+              Café passadinho na hora, encorpado e aromático para acompanhar qualquer fornada.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-wheatBg-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-wheatBg hover:bg-amberCrust-soft text-cocoa font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article data-category="cafes" onclick="openOrderModal('Combo Café da Manhã')" class="catalog-card reveal bg-white border border-wheatBg-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-cocoa font-bold">Cafés &amp; Bebidas</span>
+            <h3 class="font-display text-xl font-bold text-cocoa mt-2">Combo Café da Manhã</h3>
+            <p class="text-sm text-cocoa-muted mt-2 leading-relaxed">
+              Seleção completa com pães quentinhos, pão de queijo, fatia de bolo e café passado.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-wheatBg-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-wheatBg hover:bg-amberCrust-soft text-cocoa font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. LOCALIZAÇÃO E CONTATO ==================== -->
+  <section id="localizacao" class="py-20 lg:py-24 bg-white border-b border-wheatBg-border scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+        <div class="lg:col-span-6 space-y-5 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-amberCrust">Localização &amp; Contato</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-cocoa leading-tight">
+            Venha visitar a Casa do Pão
+          </h2>
+          <p class="text-cocoa-muted text-sm sm:text-base leading-relaxed">
+            Faça sua encomenda pelo WhatsApp para retirar quentinho ou trace sua rota diretamente no Google Maps.
+          </p>
+
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a id="mapsLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-cocoa hover:bg-cocoa-dark text-white font-semibold px-6 py-3.5 rounded-full transition shadow-bakery">
+              <span>Ver no Google Maps</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-7" />
+              </svg>
+            </a>
+            <button onclick="openOrderModal('Pão Francês Quentinho')" class="px-6 py-3.5 rounded-full border border-amberCrust bg-amberCrust-soft hover:bg-amberCrust text-amberCrust-dark hover:text-white font-semibold transition cursor-pointer">
+              Fazer Pedido
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid sm:grid-cols-3 gap-4 reveal">
+          <div class="p-6 rounded-2xl bg-wheatBg border border-wheatBg-border">
+            <p class="text-xs uppercase tracking-wider text-ovenTerracotta font-bold">Endereço</p>
+            <p class="font-display text-sm font-bold text-cocoa mt-1.5 leading-snug">Rua Sete de Setembro, 14</p>
+            <p class="text-xs text-cocoa-muted mt-1">Cohab, Tucuruí - PA, CEP 68459-591</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-wheatBg border border-wheatBg-border">
+            <p class="text-xs uppercase tracking-wider text-amberCrust font-bold">WhatsApp</p>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="js-wa-direct font-display text-lg font-bold text-amberCrust-dark hover:underline mt-1.5 block">
+              (94) 99123-4567
+            </a>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-wheatBg border border-wheatBg-border">
+            <p class="text-xs uppercase tracking-wider text-ovenTerracotta font-bold">CNPJ</p>
+            <p class="font-mono text-xs sm:text-sm font-bold text-cocoa mt-2">36.236.259/0001-83</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. RODAPÉ CORPORATIVO LIMPO ==================== -->
+  <footer class="bg-cocoa text-wheatBg/80 py-10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-6 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-cocoa-dark border border-amberCrust/50 flex items-center justify-center">
+            <svg class="w-7 h-7" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="18.5" stroke="#C87D32" stroke-width="1.2" stroke-opacity="0.8" />
+              <path d="M22 6.5V12.5M22 8.5L19.5 7M22 8.5L24.5 7M22 11L19.2 9.5M22 11L24.8 9.5" stroke="#C87D32" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="22" y="29" text-anchor="middle" fill="#FAF6F0" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="14" letter-spacing="0.8">CP</text>
+            </svg>
+          </div>
+          <span class="font-display text-xl font-bold text-white tracking-tight">Casa do Pão</span>
+        </div>
+        <div class="flex flex-wrap gap-6 font-semibold text-white">
+          <a href="#cardapio" class="hover:text-amberCrust transition">Cardápio</a>
+          <a href="#sobre" class="hover:text-amberCrust transition">Sobre</a>
+          <a href="#localizacao" class="hover:text-amberCrust transition">Localização</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-3">
+        <p class="text-wheatBg/90">
+          <strong class="text-white">Padaria Casa do Pão LTDA</strong> • CNPJ: 36.236.259/0001-83 • Rua Sete de Setembro, 14 — Cohab, Tucuruí - PA, CEP 68459-591 • WhatsApp: (94) 99123-4567
+        </p>
+        <p class="text-wheatBg/65">
+          &copy; <span id="currentYear"></span> Casa do Pão. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 7. MODAL INTERATIVO DE PEDIDO ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/70 backdrop-blur-sm p-4">
+    <div class="bg-white border border-wheatBg-border rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button onclick="closeOrderModal()" aria-label="Fechar modal" class="absolute top-4 right-4 text-cocoa-muted hover:text-cocoa p-1.5 rounded-xl hover:bg-wheatBg transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-[11px] uppercase tracking-[0.2em] text-amberCrust font-bold">Pedido Rápido</span>
+      <h3 class="font-display text-3xl font-bold text-cocoa mt-1">Casa do Pão</h3>
+      <p class="text-xs text-cocoa-muted mt-1 mb-5">Gere seu protocolo <span class="font-mono font-semibold text-cocoa">CP-XXXX</span> e envie pelo WhatsApp.</p>
+
+      <form id="modalOrderForm" class="space-y-3.5" novalidate>
+        <div>
+          <label for="modalItem" class="block text-xs uppercase tracking-wider text-cocoa-muted font-bold mb-1">Produto *</label>
+          <select id="modalItem" class="w-full px-3.5 py-2.5 rounded-xl bg-wheatBg border border-wheatBg-border text-cocoa text-sm focus:outline-none focus:border-amberCrust">
+            <option value="Pão Francês Quentinho">Pão Francês Quentinho</option>
+            <option value="Pão de Queijo Artesanal">Pão de Queijo Artesanal</option>
+            <option value="Bolo de Cenoura com Calda">Bolo de Cenoura com Calda</option>
+            <option value="Torta Salgada de Frango">Torta Salgada de Frango</option>
+            <option value="Pão Caseiro de Manteiga">Pão Caseiro de Manteiga</option>
+            <option value="Coxinha Dourada Especial">Coxinha Dourada Especial</option>
+            <option value="Café Coado da Casa">Café Coado da Casa</option>
+            <option value="Combo Café da Manhã">Combo Café da Manhã</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="modalSize" class="block text-xs uppercase tracking-wider text-cocoa-muted font-bold mb-1">Quantidade / Tamanho *</label>
+            <select id="modalSize" class="w-full px-3 py-2.5 rounded-xl bg-wheatBg border border-wheatBg-border text-cocoa text-sm focus:outline-none focus:border-amberCrust">
+              <option value="Unidade">Unidade</option>
+              <option value="Meio Quilo">Meio Quilo</option>
+              <option value="Quilo">Quilo</option>
+              <option value="Bandeja/Combo" selected>Bandeja/Combo</option>
+            </select>
+          </div>
+          <div>
+            <label for="modalName" class="block text-xs uppercase tracking-wider text-cocoa-muted font-bold mb-1">Seu Nome *</label>
+            <input type="text" id="modalName" required placeholder="Nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-wheatBg border border-wheatBg-border text-cocoa text-sm focus:outline-none focus:border-amberCrust" />
+          </div>
+        </div>
+
+        <div>
+          <label for="modalNotes" class="block text-xs uppercase tracking-wider text-cocoa-muted font-bold mb-1">Observações (opcional)</label>
+          <textarea id="modalNotes" rows="2" placeholder="Ex: Pão mais moreninho, horário de retirada..." class="w-full px-3.5 py-2.5 rounded-xl bg-wheatBg border border-wheatBg-border text-cocoa text-sm focus:outline-none focus:border-amberCrust"></textarea>
+        </div>
+
+        <div id="modalError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+        <button type="submit" class="w-full bg-amberCrust hover:bg-amberCrust-dark text-white font-semibold py-3 rounded-full transition shadow-amberGlow cursor-pointer">
+          Confirmar e Gerar Protocolo
+        </button>
+      </form>
+
+      <!-- Resultado com Protocolo -->
+      <div id="modalResultBox" class="hidden mt-5 p-4 rounded-2xl bg-wheatBg border border-amberCrust/40 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-display text-xl font-bold text-cocoa">Pedido Gerado!</span>
+          <span id="modalProtocolBadge" class="px-2.5 py-0.5 rounded-full bg-cocoa text-amberCrust font-mono text-xs font-bold"></span>
+        </div>
+        <pre id="modalFormattedSummary" class="whitespace-pre-wrap font-sans text-xs text-cocoa-muted bg-white p-3 rounded-xl border border-wheatBg-border leading-relaxed"></pre>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copySummary('modalFormattedSummary', 'modalCopyFeedback')" class="px-3.5 py-2 rounded-full border border-wheatBg-border bg-white hover:border-amberCrust text-cocoa text-xs font-semibold transition cursor-pointer">
+              Copiar Pedido
+            </button>
+            <button type="button" onclick="sendSummaryToWhatsApp('modalFormattedSummary')" class="px-3.5 py-2 rounded-full bg-cocoa hover:bg-cocoa-dark text-white text-xs font-semibold transition cursor-pointer">
+              Enviar pelo WhatsApp
+            </button>
+          </div>
+          <span id="modalCopyFeedback" class="text-[11px] text-amberCrust-dark font-bold hidden">Copiado!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+  <script>
+    const WHATSAPP_NUMBER = '5594991234567';
+    const FULL_ADDRESS = 'Rua Sete de Setembro, 14 — Cohab, Tucuruí - PA, CEP 68459-591';
+
+    // Configura links diretos do WhatsApp
+    document.querySelectorAll('.js-wa-direct').forEach(el => {
+      el.setAttribute('href', `https://wa.me/${WHATSAPP_NUMBER}`);
+    });
+
+    // Constrói link do Google Maps dinamicamente com encodeURIComponent
+    const mapsLinkBtn = document.getElementById('mapsLinkBtn');
+    if (mapsLinkBtn) {
+      mapsLinkBtn.setAttribute(
+        'href',
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(FULL_ADDRESS)}`
+      );
+    }
+
+    // Ano dinâmico no rodapé
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Filtro do cardápio em tempo real
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const catalogCards = document.querySelectorAll('.catalog-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-cocoa', 'text-white', 'font-semibold');
+          b.classList.add('text-cocoa-muted', 'font-medium');
+        });
+        btn.classList.add('bg-cocoa', 'text-white', 'font-semibold');
+        btn.classList.remove('text-cocoa-muted', 'font-medium');
+
+        const filter = btn.getAttribute('data-filter');
+        catalogCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Modal de Pedido
+    const orderModal = document.getElementById('orderModal');
+    const modalItemSelect = document.getElementById('modalItem');
+
+    function openOrderModal(itemName) {
+      if (itemName && modalItemSelect) {
+        modalItemSelect.value = itemName;
+      }
+      document.getElementById('modalError').classList.add('hidden');
+      document.getElementById('modalResultBox').classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !orderModal.classList.contains('hidden')) {
+        closeOrderModal();
+      }
+    });
+
+    // Gerador de protocolo CP-XXXX
+    document.getElementById('modalOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = modalItemSelect.value;
+      const size = document.getElementById('modalSize').value;
+      const name = document.getElementById('modalName').value.trim();
+      const notes = document.getElementById('modalNotes').value.trim();
+      const errorBox = document.getElementById('modalError');
+
+      if (name.length < 2) {
+        errorBox.textContent = 'Por favor, informe seu nome para gerar o protocolo.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+
+      const protocol = 'CP-' + Math.floor(1000 + Math.random() * 9000);
+      const summary =
+        `CASA DO PÃO — PEDIDO\n` +
+        `Protocolo: ${protocol}\n` +
+        `Cliente: ${name}\n` +
+        `Produto: ${item}\n` +
+        `Quantidade/Tamanho: ${size}` +
+        (notes ? `\nObservações: ${notes}` : '');
+
+      document.getElementById('modalProtocolBadge').textContent = protocol;
+      document.getElementById('modalFormattedSummary').textContent = summary;
+      document.getElementById('modalResultBox').classList.remove('hidden');
+    });
+
+    // Copiar pedido (document.execCommand para compatibilidade com iframe)
+    function copySummary(preElementId, feedbackElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const feedback = document.getElementById(feedbackElementId);
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        feedback.textContent = 'Copiado!';
+        feedback.classList.remove('hidden');
+      } catch (err) {
+        feedback.textContent = 'Selecione o texto para copiar.';
+        feedback.classList.remove('hidden');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Enviar pelo WhatsApp
+    function sendSummaryToWhatsApp(preElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const encoded = encodeURIComponent(`Olá, Casa do Pão! Segue meu pedido:\n\n${text}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Revelação suave ao rolar
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('active'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -25px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
